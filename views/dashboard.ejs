@@ -1,0 +1,25 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Dashboard</title></head>
+<body>
+  <h1><%= company %> Driver Dashboard</h1>
+  <form method="POST" action="/status">
+    <input type="hidden" name="user_id" value="<%= user_id %>">
+    <select name="status">
+      <option>On-Duty</option>
+      <option>Driving</option>
+      <option>Break</option>
+      <option>Sleeper Berth</option>
+      <option>Off-Duty</option>
+    </select>
+    <button type="submit">Update Status</button>
+  </form>
+  <h2>Logs:</h2>
+  <ul>
+    <% logs.forEach(log => { %>
+      <li><%= log.status %> - <%= log.timestamp %></li>
+    <% }) %>
+  </ul>
+</body>
+</html>
